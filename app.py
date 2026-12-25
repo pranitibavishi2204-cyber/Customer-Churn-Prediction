@@ -155,10 +155,25 @@ if st.button("Predict Customer Churn"):
         "TotalCharges": total
     }])
 
-    # Convert categorical data
-    customer_encoded = pd.get_dummies(
-        customer, drop_first=True
-    )
+    # Apply original training categories
+for col in category_levels:
+    if col in customer.columns:
+        customer[col] = pd.Categorical(
+            customer[col],
+            categories=category_levels[col]
+        )
+
+# Convert categorical data
+categorical_input_columns = [
+    col for col in category_levels
+    if col in customer.columns
+]
+
+customer_encoded = pd.get_dummies(
+    customer,
+    columns=categorical_input_columns,
+    drop_first=True
+)
 
     # Match training feature columns
     customer_encoded = customer_encoded.reindex(
@@ -183,3 +198,6 @@ if st.button("Predict Customer Churn"):
         "This is a machine learning prediction, "
         "not a guarantee of customer behaviour."
     )
+
+with open("category_levels.pkl", "rb") as f:
+    category_levels = pickle.load(f)
