@@ -53,3 +53,5 @@ The model with the best F1 score(ie Logistic Regression) was selected for the fi
 
 ## Application
 The application allows users to enter customer details and receive a prediction indicating whether the customer is likely to churn or stay.
+
+https://customer-churn-prediction-mdtcvovsqjfk9xtgvt5xmu.streamlit.app/
