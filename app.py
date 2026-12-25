@@ -12,7 +12,8 @@ with open("churn_imputer.pkl", "rb") as f:
 
 with open("feature_columns.pkl", "rb") as f:
     feature_columns = pickle.load(f)
-    with open("category_levels.pkl", "rb") as f:
+    
+with open("category_levels.pkl", "rb") as f:
     category_levels = pickle.load(f)
 
 
